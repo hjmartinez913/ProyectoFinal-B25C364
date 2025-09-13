@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@sap-ux/ui5-middleware-fe-mockserver": "^2.2.107",
+    "@sap/ux-ui5-tooling": "^1.18.6",
+    "@ui5/ts-interface-generator": "^0.10.3",
+    "i": "^0.3.7",
+    "npm": "^11.6.0"
+  }
+}

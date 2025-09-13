@@ -1,0 +1,158 @@
+<mvc:View
+    controllerName="com.logaligroup.pyrrhhapp.controller.Main"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:layout="sap.ui.layout"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+        titleAlignment="Center"
+    >
+        <Panel
+            headerText="{i18n>empleados}"
+            expandable="true"
+            expanded="true"
+            class="sapUiResponsiveMargin"
+            width="auto"
+        >
+            <GenericTile
+                class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                header="{i18n>createEmployee}"
+                subheader="{i18n>empleados}"
+                press="onNavToProcessCreate"
+            >
+                <tileContent>
+                    <TileContent>
+                        <content>
+                            <ImageContent src="sap-icon://add-employee" />
+                        </content>
+                    </TileContent>
+                </tileContent>
+            </GenericTile>
+            <GenericTile
+                class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                header="{i18n>reportEmployee}"
+                subheader="{i18n>empleados}"
+                press="onNavToProcessReport"
+            >
+                <tileContent>
+                    <TileContent>
+                        <content>
+                            <ImageContent src="sap-icon://employee-lookup" />
+                        </content>
+                    </TileContent>
+                </tileContent>
+            </GenericTile>
+        </Panel>
+
+        <Panel
+            headerText="{i18n>pedidos}"
+            expandable="true"
+            expanded="true"
+            class="sapUiResponsiveMargin"
+            width="auto"
+        >
+            <GenericTile
+                class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                header="{i18n>signatureEmployee}"
+                subheader="{i18n>pedidos}"
+                press="onNavToProcessSignature"
+            >
+                <tileContent>
+                    <TileContent>
+                        <content>
+                            <ImageContent src="sap-icon://signature" />
+                        </content>
+                    </TileContent>
+                </tileContent>
+            </GenericTile>
+        </Panel>
+    </Page>
+</mvc:View>
+
+<!-- <mvc:View
+    controllerName="com.logaligroup.pyrrhhapp.controller.Main"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:layout="sap.ui.layout"
+>
+    <f:FlexibleColumnLayout
+        id="main"
+        layout="{view>/layout}"
+    >
+        <f:beginColumnPages>
+            <Page
+                id="page"
+                title="{i18n>title}"
+                titleAlignment="Center"
+            >
+                <Panel
+                    headerText="{i18n>empleados}"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiResponsiveMargin"
+                    width="auto"
+                >
+                    <GenericTile
+                        class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                        header="{i18n>createEmployee}"
+                        subheader="{i18n>empleados}"
+                        press="onNavToProcessCreate"
+                    >
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <ImageContent
+                                        src="sap-icon://add-employee"
+                                    />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                    <GenericTile
+                        class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                        header="{i18n>reportEmployee}"
+                        subheader="{i18n>empleados}"
+                        press="onNavToProcessReport"
+                    >
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <ImageContent
+                                        src="sap-icon://employee-lookup"
+                                    />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                </Panel>
+
+                <Panel
+                    headerText="{i18n>pedidos}"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiResponsiveMargin"
+                    width="auto"
+                >
+                    <GenericTile
+                        class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                        header="{i18n>signatureEmployee}"
+                        subheader="{i18n>pedidos}"
+                        press="onNavToProcessSignature"
+                    >
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <ImageContent src="sap-icon://signature" />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                </Panel>
+            </Page>
+        </f:beginColumnPages>
+    </f:FlexibleColumnLayout>
+</mvc:View> -->

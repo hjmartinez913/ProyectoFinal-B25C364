@@ -1,0 +1,243 @@
+{
+    "_version": "1.76.0",
+    "sap.app": {
+        "id": "com.logaligroup.pyrrhhapp",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.18.6",
+            "toolsId": "feb7d3c7-c562-4399-a42c-d117cd0d032f"
+        },
+        "dataSources": {
+            "myservice": {
+                "type": "OData",
+                "uri": "/v2/northwind/northwind.svc",
+                "settings": {
+                    "localUri": "localService/myservice/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "ZEMPLOYEES_SRV": {
+                "uri": "/sap/opu/odata/sap/ZEMPLOYEES_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/ZEMPLOYEES_SRV/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "YSAPUI5_SRV_01": {
+                "uri": "/sap/opu/odata/sap/YSAPUI5_SRV_01/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/YSAPUI5_SRV_01/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.139.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.logaligroup.pyrrhhapp.i18n.i18n"
+                }
+            },
+            "northwind": {
+                "dataSource": "myservice",
+                "preload": true,
+                "settings": {}
+            },
+            "zemployees": {
+                "dataSource": "ZEMPLOYEES_SRV",
+                "preload": true,
+                "settings": {}
+            },
+            "zincidence": {
+                "dataSource": "YSAPUI5_SRV_01",
+                "preload": true,
+                "settings": {}
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "transition": "slide",
+                "type": "View",
+                "viewType": "XML",
+                "path": "com.logaligroup.pyrrhhapp.view",
+                "async": true,
+                "viewPath": "com.logaligroup.pyrrhhapp.view"
+            },
+            "routes": [
+                {
+                    "name": "RouteMain",
+                    "pattern": ":?query:",
+                    "target": [
+                        "TargetMain"
+                    ]
+                },
+                {
+                    "name": "RouteCreateMaster",
+                    "pattern": "Create:?query:",
+                    "target": [
+                        "TargetMain",
+                        "TargetCreateMaster"
+                    ]
+                },
+                {
+                    "name": "RouteReportMaster",
+                    "pattern": "Users:?query:",
+                    "target": [
+                        "TargetMain",
+                        "TargetReportMaster"
+                    ]
+                },
+                {
+                    "name": "RouteReportDetails",
+                    "pattern": "Users(EmployeeId='{eId}',SapId='{sId}'):?query:",
+                    "target": [
+                        "TargetMain",
+                        "TargetReportMaster",
+                        "TargetReportDetails"
+                    ]
+                },
+                {
+                    "name": "RouteSignatureMaster",
+                    "pattern": "Employees:?query:",
+                    "target": [
+                        "TargetMain",
+                        "TargetSignatureMaster"
+                    ]
+                },
+                {
+                    "name": "RouteSignatureDetails",
+                    "pattern": "Employees(ID={id}):?query:",
+                    "target": [
+                        "TargetMain",
+                        "TargetSignatureMaster",
+                        "TargetSignatureDetails"
+                    ]
+                },
+                {
+                    "name": "RouteSignatureOrderDeails",
+                    "pattern": "Employees(ID={EmployeeID})/Order(ID={OrderID})",
+                    "target": [
+                        "TargetMain",
+                        "TargetSignatureMaster",
+                        "TargetSignatureDetails",
+                        "TargetSignatureOrderDetails"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetMain": {
+                    "id": "Main",
+                    "name": "Main"
+                },
+                "TargetCreateMaster": {
+                    "path": "com.logaligroup.pyrrhhapp.view.create",
+                    "id": "createMaster",
+                    "name": "CreateMaster"
+                },
+                "FCLReportContainer": {
+                    "path": "com.logaligroup.pyrrhhapp.view.report",
+                    "name": "ReportContainer"
+                },
+                "TargetReportMaster": {
+                    "path": "com.logaligroup.pyrrhhapp.view.report",
+                    "parent": "FCLReportContainer",
+              
+                    "name": "ReportMaster",
+                    "controlAggregation": "beginColumnPages",
+                    "controlId": "reportContainer"
+                },
+                "TargetReportDetails": {
+                    "path": "com.logaligroup.pyrrhhapp.view.report",
+                    "parent": "FCLReportContainer",
+              
+                    "name": "ReportDetails",
+                    "controlAggregation": "midColumnPages",
+                    "controlId": "reportContainer"
+                },
+                "FCLSignatureContainer": {
+                    "path": "com.logaligroup.pyrrhhapp.view.signature",
+                    "name": "SignatureContainer"
+                },
+                "TargetSignatureMaster": {
+                    "path": "com.logaligroup.pyrrhhapp.view.signature",
+                    "parent": "FCLSignatureContainer",
+                    "controlAggregation": "beginColumnPages",
+                    "controlId": "signatureContainer",
+                    "name": "SignatureMaster"
+                },
+                "TargetSignatureDetails": {
+                    "path": "com.logaligroup.pyrrhhapp.view.signature",
+                    "parent": "FCLSignatureContainer",
+                    "controlAggregation": "midColumnPages",
+                    "controlId": "signatureContainer",
+                    "name": "SignatureDetails"
+                },
+                "TargetSignatureOrderDetails": {
+                    "path": "com.logaligroup.pyrrhhapp.view.signature",
+                    "parent": "FCLSignatureContainer",
+                    "controlAggregation": "endColumnPages",
+                    "controlId": "signatureContainer",
+                    "name": "SignatureOrderDetails"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "com.logaligroup.pyrrhhapp.view.App",
+            "type": "XML",
+            "id": "App",
+            "async": true
+        }
+    }
+}

@@ -1,0 +1,28 @@
+<mvc:View
+    controllerName="com.logaligroup.pyrrhhapp.controller.report.ReportContainer"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <f:FlexibleColumnLayout
+        id="reportContainer"
+        layout="{view>/layout}"
+    >
+        <f:beginColumnPages>
+            <mvc:XMLView
+                id="reportMaster"
+                viewName="com.logaligroup.pyrrhhapp.view.report.ReportMaster"
+                type="XML"
+            />
+        </f:beginColumnPages>
+
+        <f:midColumnPages>
+            <mvc:XMLView
+                id="reportDetails"
+                viewName="com.logaligroup.pyrrhhapp.view.report.ReportDetails"
+                type="XML"
+            />
+        </f:midColumnPages>
+
+    </f:FlexibleColumnLayout>
+</mvc:View>

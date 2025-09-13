@@ -1,0 +1,25 @@
+<mvc:View
+            controllerName="com.logaligroup.pyrrhhapp.controller.signature.SignatureContainer"
+            xmlns="sap.m"
+            xmlns:f="sap.f"
+            xmlns:mvc="sap.ui.core.mvc">
+
+    <f:FlexibleColumnLayout id="signatureContainer"
+                        layout="{view>/layout}">
+
+        <f:beginColumnPages>
+            <mvc:XMLView id="signatureMaster"
+                            viewName="com.logaligroup.pyrrhhapp.view.signature.SignatureMaster"
+                            type="XML"/>
+        </f:beginColumnPages>
+
+
+        <f:midColumnPages>
+            <mvc:XMLView id="signatureDetails"
+                            viewName="com.logaligroup.pyrrhhapp.view.signature.SignatureDetails"
+                            type="XML"/>
+        </f:midColumnPages>
+    
+    </f:FlexibleColumnLayout>
+
+</mvc:View>

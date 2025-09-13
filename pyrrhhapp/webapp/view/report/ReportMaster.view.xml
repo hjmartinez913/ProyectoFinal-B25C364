@@ -1,0 +1,49 @@
+<mvc:View
+    controllerName="com.logaligroup.pyrrhhapp.controller.report.ReportMaster"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:fb="sap.ui.comp.filterbar"
+>
+    <Page showHeader="false">
+        <Panel
+            class="sapUiResponsiveMargin"
+            width="auto"
+        >
+            <List
+                growing="true"
+                growingScrollToLoad="true"
+                growingThreshold="50"
+                items="{
+                    path: 'zemployees>/Users'
+                }"
+                width="auto"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <Button
+                            icon="sap-icon://nav-back"
+                            press="onPressBack"
+                        />
+                        <ToolbarSpacer />
+                        <SearchField
+                            id="searchField"
+                            search="onFilterPress"
+                            width="100%"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <items>
+                    <ObjectListItem
+                        type="Navigation"
+                        intro="{zemployees>FirstName} {zemployees>LastName}"
+                        title="{zemployees>Dni}"
+                        press="onNavToDetails"
+                    />
+                </items>
+            </List>
+        </Panel>
+    </Page>
+</mvc:View>

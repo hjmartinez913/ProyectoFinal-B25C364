@@ -1,0 +1,277 @@
+<mvc:View
+    controllerName="com.logaligroup.pyrrhhapp.controller.report.ReportDetails"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:upload="sap.m.upload"
+    xmlns:suite="sap.suite.ui.commons"
+>
+    <Page
+        id="detailFirstEmployee"
+        showHeader="false"
+    >
+        <Panel
+            class="sapUiResponsiveMargin"
+            width="auto"
+            height="96%"
+        >
+            <FlexBox
+                alignItems="Center"
+                justifyContent="Center"
+                height="100%"
+            >
+                <Text text="{i18n>selectEmployee}" />
+            </FlexBox>
+        </Panel>
+    </Page>
+
+    <uxap:ObjectPageLayout id="detailSecondEmployee" showFooter="true">
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:expandedHeading>
+                    <Title
+                        text="{i18n>detailEmployee}"
+                        textAlign="Center"
+                        wrapping="true"
+                    />
+                </uxap:expandedHeading>
+                <uxap:snappedHeading>
+                    <FlexBox>
+                        <Title
+                            text="{i18n>detailEmployee}"
+                            textAlign="Center"
+                            wrapping="true"
+                        />
+                    </FlexBox>
+                </uxap:snappedHeading>
+
+                <uxap:expandedContent>
+                    <HBox class="sapUiSmallMarginBottom">
+                        <HBox width="10%">
+                            <HBox>
+                                <core:Icon
+                                    src="{= 
+                                    ${zemployees>Type} === '0' ? 'sap-icon://employee-pane' : 
+                                    ${zemployees>Type} === '1' ? 'sap-icon://employee' :
+                                    ${zemployees>Type} === '2' ? 'sap-icon://leads' : 
+                                    'sap-icon://error'
+                                }"
+                                    size="30px"
+                                />
+                            </HBox>
+                        </HBox>
+                        <HBox width="90%">
+                            <VBox>
+                                <Text
+                                    text="{zemployees>FirstName} {zemployees>LastName}"
+                                />
+                                <Text text="{zemployees>Dni}" />
+                            </VBox>
+                        </HBox>
+                    </HBox>
+                    <HBox>
+                        <VBox width="60%">
+                            <HBox>
+                                <Label
+                                    text="{i18n>lblfechaIncorporacion}"
+                                    class="boldElement"
+                                />
+                                <Text
+                                    text="{ path:'zemployees>CreationDate', type:'sap.ui.model.type.Date'}"
+                                />
+                            </HBox>
+                            <HBox>
+                                <Label
+                                    text="{i18n>lbltipo}"
+                                    class="boldElement"
+                                />
+                                <Text
+                                    text="{= ${zemployees>Type} === '0' ? ${i18n>interno} : 
+                                               ${zemployees>Type} === '1' ? ${i18n>autonomo} : 
+                                               ${zemployees>Type} === '2' ? ${i18n>gerente} :
+                                               ${i18n>noDefinido} 
+                                            }"
+                                />
+                            </HBox>
+                        </VBox>
+                        <VBox width="40%">
+                            <HBox>
+                                <Label
+                                    text="{i18n>lblComentario}"
+                                    class="boldElement"
+                                />
+                                <Text text="{zemployees>Comments}" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </uxap:expandedContent>
+                <uxap:snappedContent>
+                    <HBox class="sapUiSmallMarginBottom">
+                        <HBox width="10%">
+                            <HBox>
+                                <core:Icon
+                                    src="{= 
+                                    ${zemployees>Type} === '0' ? 'sap-icon://employee-pane' : 
+                                    ${zemployees>Type} === '1' ? 'sap-icon://employee' :
+                                    ${zemployees>Type} === '2' ? 'sap-icon://leads' : 
+                                    'sap-icon://error'
+                                }"
+                                    size="30px"
+                                />
+                            </HBox>
+                        </HBox>
+                        <HBox width="90%">
+                            <VBox>
+                                <Text
+                                    text="{zemployees>FirstName} {zemployees>LastName}"
+                                />
+                                <Text text="{zemployees>Dni}" />
+                            </VBox>
+                        </HBox>
+                    </HBox>
+                    <HBox>
+                        <VBox width="60%">
+                            <HBox>
+                                <Label
+                                    text="{i18n>lblfechaIncorporacion}"
+                                    class="boldElement"
+                                />
+                                <Text
+                                    text="{ path:'zemployees>CreationDate', type:'sap.ui.model.type.Date'}"
+                                />
+                            </HBox>
+                            <HBox>
+                                <Label
+                                    text="{i18n>lbltipo}"
+                                    class="boldElement"
+                                />
+                                <Text
+                                    text="{= ${zemployees>Type} === '0' ? ${i18n>interno} : 
+                                               ${zemployees>Type} === '1' ? ${i18n>autonomo} : 
+                                               ${zemployees>Type} === '2' ? ${i18n>gerente} :
+                                               ${i18n>noDefinido} 
+                                            }"
+                                />
+                            </HBox>
+                        </VBox>
+                        <VBox width="40%">
+                            <HBox>
+                                <Label
+                                    text="{i18n>lblComentario}"
+                                    class="boldElement"
+                                />
+                                <Text text="{zemployees>Comments}" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </uxap:snappedContent>
+
+                <uxap:actions>
+                    <Button
+                        icon="sap-icon://decline"
+                        press="onClosePress"
+                        type="Reject"
+                    />
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <!-- Secciones -->
+        <uxap:sections>
+            <uxap:ObjectPageSection>
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="{i18n>incidences}">
+                        <uxap:blocks>
+                            <IconTabBar class="sapUiResponsiveContentPadding">
+                                <items>
+                                    <IconTabFilter
+                                        design="Horizontal"
+                                        icon="sap-icon://attachment"
+                                        text="{i18n>ficheros}"
+                                    >
+                                        <!-- <UploadCollection
+                                            id="UploadCollection"
+                                            maximumFilenameLength="55"
+                                            maximumFileSize="10"
+                                            multiple="true"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="true"
+                                            uploadUrl="/sap/opu/odata/sap/ZEMPLOYEES_SRV/Attachments"
+                                            items="{zemployees>UserToAttachment}"
+                                            change="onChange"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStart"
+                                            fileDeleted="onFileDeleted"
+                                            noDataDescription="{i18n>Arrastrarficheros}"
+                                        >
+                                            <items>
+                                                <UploadCollectionItem
+                                                    documentId="{zemployees>AttId}"
+                                                    visibleEdit="false"
+                                                    fileName="{zemployees>DocName}"
+                                                    press="downloadFile"
+                                                />
+                                            </items>
+                                        </UploadCollection> -->
+
+                                        <upload:UploadSet
+                                            id="attachmentsR"
+                                            uploadUrl="/comlogaligrouppyrrhhapp/sap/opu/odata/sap/ZEMPLOYEES_SRV/Attachments"
+                                            beforeUploadStarts="onBeforeUploadStarts"
+                                            uploadCompleted="onUploadCompleted"
+                                            afterItemRemoved="onAfterItemRemoved"
+                                        />
+                                    </IconTabFilter>
+                                    <IconTabFilter
+                                        icon="sap-icon://money-bills"
+                                        design="Horizontal"
+                                        text="{i18n>historial}"
+                                    >
+                                        <suite:Timeline
+                                            enableDoubleSided="true"
+                                            groupByType="Year"
+                                            groupBy="CreationDate"
+                                            showHeaderBar="false"
+                                            enableScroll="false"
+                                            height="100%"
+                                            sortOldestFirst="true"
+                                            content="{zemployees>UserToSalary}"
+                                        >
+                                            <suite:content>
+                                                <suite:TimelineItem
+                                                    userName="{ parts: [ {path:'zemployees>Ammount'},
+                                                                         {path:'zemployees>Waers'} ],
+                                                                type: 'sap.ui.model.type.Currency',
+                                                                formatOptions: {showMeasure: false}
+                                                              }"
+                                                    icon="sap-icon://circle-task"
+                                                    text="{zemployees>Comments}"
+                                                    dateTime="{zemployees>CreationDate}"
+                                                />
+                                            </suite:content>
+                                        </suite:Timeline>
+                                    </IconTabFilter>
+                                </items>
+                            </IconTabBar>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+
+        <uxap:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>darDeBaja}"
+                    press="onDeleteEmployee"
+                />
+                <Button
+                    text="{i18n>ascender}"
+                    press="onRiseEmployee"
+                />
+            </OverflowToolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+</mvc:View>
